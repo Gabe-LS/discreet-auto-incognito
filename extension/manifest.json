@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Discreet Auto Incognito",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Automatically opens listed sites in Incognito and keeps them out of your history.",
   "minimum_chrome_version": "116",
   "incognito": "not_allowed",
@@ -15,6 +15,7 @@
     "storage",
     "webNavigation",
     "history",
+    "sessions",
     "tabs",
     "alarms"
   ],

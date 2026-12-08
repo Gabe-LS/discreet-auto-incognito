@@ -42,6 +42,7 @@ If you export your list, the file is saved where you choose. It isn't encrypted.
 
 - **Web navigation and tabs:** recognises when you open a listed site, open it in Incognito, and close or go back in the original tab.
 - **History:** removes listed sites and the extension's settings page from your history.
+- **Sessions:** finds closed tabs showing a listed site or the settings page, so they can be removed from "Recently closed". Nothing about them is kept.
 - **Storage:** keeps your encrypted list and its hashes on your device.
 - **Alarms:** locks the list again 5 minutes after you stop using the settings page.
 

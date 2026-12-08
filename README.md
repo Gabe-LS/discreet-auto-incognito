@@ -85,7 +85,7 @@ The extension can't run inside Incognito windows itself. That's deliberate, and 
 ### Known limits
 
 - **A request may start before it's stopped.** If the extension has been idle, the site may receive the first request from your regular window before the tab is sent back. The visit is still removed from your history right away.
-- **Some traces may remain.** If you open a listed site from a page in an existing tab, that tab's back/forward list can briefly keep an entry for it. If Chrome is slow to close a new tab, it can appear under "Recently closed". Chrome doesn't let extensions remove either.
+- **Some traces may remain.** If you open a listed site from a page in an existing tab, that tab's back/forward list can briefly keep an entry for it. Chrome doesn't let extensions remove it. Closed tabs showing a listed site or the settings page are removed from "Recently closed" as they appear, but a closed tab whose back/forward list includes a listed site further back keeps it there.
 - **No wildcard endings or regular expressions.** `example.*` or a regex can't be matched against encrypted fingerprints, so list each site separately.
 - **Chrome only.** Other Chromium browsers may work but aren't tested.
 
@@ -93,7 +93,7 @@ The extension can't run inside Incognito windows itself. That's deliberate, and 
 
 | Permission | Why it's needed |
 |---|---|
-| Read and change your browsing history | Remove listed sites (and the settings page) from your history |
+| Read and change your browsing history (`history`, `sessions`) | Remove listed sites (and the settings page) from your history and from "Recently closed" |
 | Read your browsing activity (`tabs`, `webNavigation`) | Notice when you open a listed site, and close or go back in the original tab |
 | Storage | Keep your encrypted list on your computer |
 | Alarms | Lock the list again 5 minutes after you stop using the settings page |

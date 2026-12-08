@@ -102,6 +102,29 @@ chrome.history.onVisited.addListener(async ({ url }) => {
   if (url.startsWith(EXT_ORIGIN) || (await isListed(url))) chrome.history.deleteUrl({ url });
 });
 
+// 4) "Recently closed": deleting an address from history also removes it from that list,
+//    but only from entries that already exist. Ours were deleted while the tab was still
+//    open, so when a tab or window closes, add the address back and delete it again.
+const swept = new Map(); // url -> t : guards against repeating for the same entry
+
+async function sweepClosed() {
+  const urls = new Set();
+  for (const s of await chrome.sessions.getRecentlyClosed()) {
+    for (const t of s.tab ? [s.tab] : s.window?.tabs ?? []) if (t.url) urls.add(t.url);
+  }
+  const now = Date.now();
+  for (const [u, t] of swept) if (now - t > 10000) swept.delete(u);
+  for (const url of urls) {
+    if (swept.has(url)) continue;
+    if (!url.startsWith(EXT_ORIGIN) && !(/^https?:/.test(url) && (await isListed(url)))) continue;
+    swept.set(url, now);
+    await chrome.history.addUrl({ url });
+    await chrome.history.deleteUrl({ url });
+  }
+}
+chrome.sessions.onChanged.addListener(() => sweepClosed().catch(() => {}));
+chrome.runtime.onStartup.addListener(() => sweepClosed().catch(() => {}));
+
 chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
 
 // End of the settings page's 5-minute unlock grace period: forget the key.
