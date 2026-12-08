@@ -139,7 +139,8 @@ Discreet Auto Incognito/
 │   ├── pages/            pages the store images are rendered from
 │   └── images/           store icon, screenshots and promo tile
 ├── dist/                 build output (git-ignored)
-└── PRIVACY.md            privacy policy (also the Web Store privacy policy URL)
+├── PRIVACY.md            privacy policy (also the Web Store privacy policy URL)
+└── LICENSE               MIT License
 ```
 
 To build the file to upload to the Chrome Web Store:
@@ -159,6 +160,10 @@ The `key` field in `src/manifest.json` gives the unpacked extension a fixed ID (
 ## Credits
 
 [Icon created by Cap Cool (Flaticon)](https://www.flaticon.com/free-icon/secret_9930459), used under the Flaticon free licence.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The icon is not covered by it: it belongs to its author and is used under [Flaticon's licence](https://www.flaticon.com/legal), which requires the credit above.
 
 <!-- After publishing, replace this with the listing's address from the Chrome Web Store developer dashboard. It is the only place the link needs to be set. -->
 [chrome-web-store]: https://chromewebstore.google.com/
