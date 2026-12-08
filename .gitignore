@@ -1,0 +1,12 @@
+# Signing key: never commit (it is kept outside this folder anyway)
+*.pem
+
+# Packaged builds
+*.crx
+*.zip
+
+# macOS
+.DS_Store
+
+# Build output
+dist/

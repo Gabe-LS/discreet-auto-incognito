@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discreet Auto Incognito</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main style="visibility: hidden"><!-- shown on first render, so nothing pops in -->
+  <div class="panel">
+  <header class="bar">
+    <h1>Discreet Auto Incognito</h1>
+    <button id="menuBtn" class="icon" popovertarget="menu" aria-label="Menu" aria-haspopup="menu" style="visibility: hidden">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <div id="menu" popover role="menu" aria-label="Menu">
+    <button role="menuitem" id="aboutBtn" data-when="locked unlocked">About Discreet Auto Incognito…</button>
+    <hr data-when="locked unlocked">
+    <button role="menuitem" id="importMerge" data-when="locked unlocked">Import (merge)…</button>
+    <button role="menuitem" id="importReplace" data-when="unlocked">Import (replace)…</button>
+    <button role="menuitem" id="exportBtn" data-when="unlocked">Export…</button>
+    <hr data-when="unlocked">
+    <button role="menuitem" id="pwBtn" data-when="unlocked">Change password…</button>
+    <button role="menuitem" id="purgeBtn" data-when="unlocked">Purge matching history…</button>
+    <hr data-when="unlocked">
+    <button role="menuitem" id="lockBtn" data-when="unlocked">Lock</button>
+    <button role="menuitem" id="resetBtn" class="danger" data-when="locked">Erase list and password…</button>
+  </div>
+
+  <!-- ===== First run ===== -->
+  <section id="setup" hidden>
+    <div class="block">
+      <h2>Create a password</h2>
+      <p class="muted small">
+        Your list is stored encrypted, and only this password can show it. To match pages without the password,
+        the extension stores salted hashes of your entries, never the entries themselves.
+        <strong>The password can't be recovered.</strong> If you forget it, you can only erase the list and start over.
+      </p>
+      <form id="setupForm" class="row">
+        <input id="setupPw" type="password" placeholder="Password" autocomplete="new-password" minlength="6" required>
+        <input id="setupConfirm" type="password" placeholder="Confirm" autocomplete="new-password" minlength="6" required>
+        <button type="submit" class="primary">Create</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== Locked view ===== -->
+  <section id="locked" hidden>
+    <div class="block">
+      <h2>List is locked</h2>
+      <form id="unlockForm" class="row">
+        <input id="unlockPw" type="password" placeholder="Password" autocomplete="current-password" required>
+        <button type="submit" class="primary" id="unlockBtn">Unlock</button>
+      </form>
+    </div>
+
+    <div class="block">
+      <h2>Add entries</h2>
+      <p class="muted small">You can add entries without unlocking. One per line.</p>
+      <textarea id="addBox" rows="4" spellcheck="false" placeholder="example.com&#10;example.org/private"></textarea>
+      <div class="row end">
+        <button id="addBtn" class="primary">Add</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Unlocked view ===== -->
+  <section id="unlocked" hidden>
+    <div class="block editor-card">
+      <p class="muted small">
+        One entry per line. <code>example.com</code> covers the domain and all its subdomains.
+        <code>example.com/private</code> covers only that path and anything below it.
+        Lines starting with <code>#</code> are comments.
+      </p>
+      <div class="editor-wrap">
+        <div id="gutter" class="gutter"></div>
+        <textarea id="editor" wrap="off" spellcheck="false" aria-label="Sites"></textarea>
+      </div>
+      <div class="row spread">
+        <button id="problem" class="problem" disabled>No problems</button>
+        <div class="row">
+          <button id="sortBtn" title="Sort entries A–Z. Comment lines stay put as section headers.">Sort A–Z</button>
+          <button id="saveBtn" class="primary" disabled>Save</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <dialog id="pwDialog">
+    <form id="pwForm">
+      <h2>Change password</h2>
+      <div class="row">
+        <input id="pwNew" type="password" placeholder="New password" autocomplete="new-password" minlength="6" required>
+        <input id="pwConfirm" type="password" placeholder="Confirm" autocomplete="new-password" minlength="6" required>
+      </div>
+      <div class="row end">
+        <button type="button" id="pwCancel">Cancel</button>
+        <button type="submit" class="primary">Change</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="aboutDialog" class="about" aria-labelledby="aboutTitle">
+    <form method="dialog">
+      <img src="../icons/icon128.png" width="64" height="64" alt="">
+      <div>
+        <h2 id="aboutTitle">Discreet Auto Incognito</h2>
+        <p class="muted small" id="aboutVersion"></p>
+      </div>
+      <p class="small">Automatically opens listed sites in Incognito and keeps them out of your history.</p>
+      <p class="muted small">
+        <a href="https://www.flaticon.com/free-icon/secret_9930459" target="_blank" rel="noopener noreferrer">Icon created by Cap Cool (Flaticon)</a>
+      </p>
+      <div class="row">
+        <button class="primary" autofocus>Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <input id="file" type="file" accept=".json,.txt,text/plain,application/json" hidden>
+</main>
+<div id="toast" popover="manual" role="status" aria-live="polite"></div>
+<script type="module" src="options.js"></script>
+</body>
+</html>

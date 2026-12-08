@@ -1,0 +1,61 @@
+# Privacy policy
+
+**Discreet Auto Incognito** · Effective 9 December 2026
+
+Discreet Auto Incognito is a browser extension that opens the websites you list in an Incognito window and keeps them out of your browsing history. This policy explains what data it handles and what it does with that data.
+
+## Summary
+
+- Everything stays on your device. The extension sends nothing anywhere.
+- It has no accounts, analytics, tracking, advertising or remote code.
+- Uninstalling it deletes everything it stored.
+
+## Data the extension handles
+
+**Your list of sites**
+The sites you add are stored on your device, in the browser's extension storage. The list is kept in two forms:
+- encrypted with your password, so it can be shown to you on the settings page;
+- as salted one-way hashes (fingerprints), so the extension can recognise listed sites without your password.
+
+Your password itself is never stored.
+
+**The addresses of pages you open**
+To recognise a listed site, the extension checks the address of each page you open against the hashes of your list. This check happens on your device and in memory only. Addresses are not recorded, stored or sent anywhere.
+
+**Your browsing history**
+The extension uses the browser's history permission only to *remove* entries for listed sites (and for its own settings page). It doesn't read, keep or send your history. If you use **Purge matching history**, it searches your history on your device to find and delete visits to listed sites.
+
+**Unlock session**
+After you unlock the list, the key that opens it is kept in the browser's session memory for 5 minutes after your last activity. It is never written to disk, and the browser discards it when it quits.
+
+**Exports**
+If you export your list, the file is saved where you choose. It isn't encrypted. Keeping it safe is up to you.
+
+## What the extension does not do
+
+- It doesn't collect, transmit, sell or share any data.
+- It doesn't contact any server, including the developer's.
+- It doesn't use your data for advertising, profiling or credit decisions, or for anything other than its single purpose described above.
+- It doesn't load or run code from outside the extension.
+
+## Permissions
+
+| Permission | Used for |
+|---|---|
+| `webNavigation`, `tabs` | Recognising when you open a listed site, opening it in Incognito, and closing or going back in the original tab |
+| `history` | Removing listed sites and the extension's settings page from your history |
+| `storage` | Storing your encrypted list and its hashes on your device |
+| `alarms` | Locking the list again 5 minutes after you stop using the settings page |
+
+## Deleting your data
+
+- **Erase list and password**, in the settings menu while the list is locked, deletes the list.
+- Uninstalling the extension deletes everything it stored.
+
+## Changes
+
+If this policy changes, the new version will be published here with a new effective date.
+
+## Contact
+
+For questions about this policy, open an issue in this project's GitHub repository.

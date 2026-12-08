@@ -1,0 +1,154 @@
+/* ============================================================
+   Design tokens: every size on the page comes from here.
+   ============================================================ */
+:root {
+  color-scheme: light dark;
+
+  /* Spacing scale (4px base) */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px;  --s-4: 16px;  --s-5: 24px;  --s-6: 32px;
+
+  /* Type scale */
+  --fs-xs: 12px;  --fs-sm: 13px;  --fs-md: 14px;  --fs-lg: 16px;  --fs-xl: 22px;
+  --lh-sm: 18px;  --lh-md: 20px;  --lh-xl: 28px;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Sizes */
+  --control: 32px;          /* buttons, inputs, icon button, menu items */
+  --radius-sm: 6px;         /* controls, menu items, code */
+  --radius-lg: 10px;        /* panel, menu, dialog, toast */
+  --page-width: 760px;
+  --focus: 2px solid var(--accent);
+
+  /* Colours */
+  --bg: #f6f6f8; --card: #fff; --fg: #1c1c1e; --muted: #6b6b72; --line: #d9d9de; --thumb: #b8b8c0;
+  --accent: #5b3fd1; --accent-fg: #fff; --danger: #c62828; --warn: #a15c00;
+  --shadow: 0 8px 24px rgba(0, 0, 0, .14), 0 1px 4px rgba(0, 0, 0, .08);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161618; --card: #202023; --fg: #ececee; --muted: #9a9aa3; --line: #34343a; --thumb: #55555e;
+          --accent: #8f78ff; --danger: #ff6b6b; --warn: #f0a640;
+          --shadow: 0 8px 24px rgba(0, 0, 0, .5), 0 1px 4px rgba(0, 0, 0, .4); }
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; } /* author display rules must never un-hide an element */
+html, body { height: 100%; }
+html { scrollbar-gutter: stable; } /* no layout shift when a scrollbar appears */
+body { margin: 0; background: var(--bg); color: var(--fg); font: var(--fs-md)/var(--lh-md) var(--font); }
+h1, h2, p { margin: 0; }
+h1 { font-size: var(--fs-xl); line-height: var(--lh-xl); }
+h2 { font-size: var(--fs-lg); line-height: var(--lh-md); }
+a { color: inherit; }
+:focus-visible { outline: var(--focus); outline-offset: 2px; }
+
+/* ============================================================
+   Layout
+   ============================================================ */
+main { max-width: var(--page-width); height: 100%; margin: 0 auto; padding: var(--s-6) var(--s-5); /* same space above and below */
+  display: flex; flex-direction: column; gap: var(--s-5); }
+/* One panel: title bar on top, the current view below. */
+.panel { display: flex; flex-direction: column; min-height: 0;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.panel:has(#unlocked:not([hidden])) { flex: 1; } /* the list view fills the window */
+.bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4);
+  padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); }
+
+section:not([hidden]) { display: flex; flex-direction: column; }
+.block { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-4); }
+.block + .block { border-top: 1px solid var(--line); }
+
+.muted { color: var(--muted); }
+.small { font-size: var(--fs-sm); line-height: var(--lh-sm); }
+.row { display: flex; gap: var(--s-2); align-items: center; flex-wrap: wrap; }
+.row.spread { justify-content: space-between; }
+.row.end { justify-content: flex-end; }
+.row > input { flex: 1; min-width: 160px; }
+
+/* The list fills the window and scrolls inside itself. */
+#unlocked:not([hidden]) { flex: 1; min-height: 0; }
+.editor-card { flex: 1; min-height: 0; }
+/* Editor with a line-number gutter. Lines don't wrap, so numbers always line up. */
+.editor-wrap { flex: 1; min-height: calc(8 * var(--lh-md)); display: flex; overflow: hidden;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.editor-wrap:focus-within { outline: var(--focus); outline-offset: -1px; }
+.editor-wrap textarea { flex: 1; min-width: 0; height: 100%; white-space: pre; overflow: auto;
+  background: transparent; border: 0; border-radius: 0; }
+.editor-wrap textarea:focus-visible { outline: none; }
+/* Fixed minimum width (4 digits) so the text never shifts as lines are added.
+   Extra bottom padding matches the horizontal scrollbar, so scrolling stays in sync. */
+.gutter { flex: none; min-width: calc(4ch + 2 * var(--s-2)); padding: var(--s-2) var(--s-2) calc(var(--s-2) + var(--s-3));
+  font: var(--fs-sm)/var(--lh-md) var(--mono); color: var(--muted); text-align: right; overflow: hidden;
+  user-select: none; background: var(--card); border-right: 1px solid var(--line); }
+.gutter .err { color: var(--danger); font-weight: 600; }
+.gutter .warn { color: var(--warn); font-weight: 600; }
+
+/* Editor footer: always one line; a long problem message truncates instead of wrapping. */
+.editor-card > .row.spread { flex-wrap: nowrap; }
+.editor-card > .row.spread .row { flex: none; flex-wrap: nowrap; }
+.problem { flex: 1; min-width: 0; padding: 0; text-align: left; font-size: var(--fs-sm); color: var(--muted);
+  background: none; border: 0; overflow: hidden; text-overflow: ellipsis; }
+.problem:disabled { opacity: 1; }
+.problem:hover:not(:disabled) { text-decoration: underline; }
+.problem.err { color: var(--danger); }
+.problem.warn { color: var(--warn); }
+
+
+/* ============================================================
+   Controls
+   ============================================================ */
+input, textarea { color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+input { height: var(--control); padding: 0 var(--s-3); font: var(--fs-md)/var(--lh-md) var(--font); }
+textarea { width: 100%; padding: var(--s-2) var(--s-3); font: var(--fs-sm)/var(--lh-md) var(--mono);
+  resize: none; overflow-y: auto; scrollbar-gutter: stable; }
+input:focus-visible, textarea:focus-visible { outline: var(--focus); outline-offset: -1px; }
+
+button { height: var(--control); padding: 0 var(--s-4); font: var(--fs-md)/var(--lh-md) var(--font); white-space: nowrap;
+  color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { color: var(--accent-fg); background: var(--accent); border-color: var(--accent); }
+/* Icon buttons are borderless, like toolbar icons: background on hover / while open only. */
+button.icon { width: var(--control); padding: 0; display: grid; place-items: center; flex: none;
+  color: var(--muted); background: none; border-color: transparent; }
+button.icon:hover:not(:disabled), button.icon[aria-expanded="true"] { color: var(--fg); background: var(--bg); border-color: transparent; }
+.danger { color: var(--danger); }
+
+code { font: var(--fs-xs) var(--mono); padding: 0 var(--s-1); background: var(--bg); border-radius: var(--radius-sm); }
+
+/* Always-visible scrollbars (macOS hides overlay scrollbars until you scroll). */
+::-webkit-scrollbar { width: var(--s-3); height: var(--s-3); }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--thumb); border: 3px solid transparent; border-radius: var(--radius-sm); background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--muted); }
+
+/* ============================================================
+   Overlays: menu, dialog, toast
+   ============================================================ */
+#menu { position: fixed; inset: auto; margin: 0; padding: var(--s-1); min-width: 224px; color: var(--fg); background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+#menu button { display: flex; align-items: center; width: 100%; padding: 0 var(--s-3); text-align: left; background: none; border: 0; }
+#menu button:hover, #menu button:focus-visible { background: var(--bg); outline: none; }
+#menu hr { margin: var(--s-1) 0; border: 0; border-top: 1px solid var(--line); }
+
+dialog { width: min(400px, calc(100vw - 2 * var(--s-5))); padding: var(--s-5); color: var(--fg); background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+dialog::backdrop { background: rgba(0, 0, 0, .35); }
+dialog form { display: flex; flex-direction: column; gap: var(--s-3); }
+dialog form > .row:last-child { margin-top: var(--s-3); } /* 12 + 12 gap = 24 = --s-5 */
+
+#toast { position: fixed; inset: auto auto var(--s-5) 50%; margin: 0; max-width: min(560px, calc(100vw - 2 * var(--s-5)));
+  padding: var(--s-3) var(--s-4); font-size: var(--fs-md); line-height: var(--lh-md); color: var(--bg); background: var(--fg);
+  border: 0; border-radius: var(--radius-lg); box-shadow: var(--shadow); transform: translateX(-50%);
+  cursor: pointer; animation: toast-in .18s ease-out; }
+#toast.error { color: #fff; background: var(--danger); }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, var(--s-2)); } }
+
+/* About window (macOS style): centred icon, name, version, credits. */
+dialog.about { width: min(320px, calc(100vw - 2 * var(--s-5))); }
+.about form { align-items: center; text-align: center; }
+.about img { display: block; width: 64px; height: 64px; }
+@media (prefers-color-scheme: dark) { .about img { filter: invert(1); } }
