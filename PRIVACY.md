@@ -58,4 +58,4 @@ If this policy changes, the new version will be published here with a new effect
 
 ## Contact
 
-For questions about this policy, open an issue in this project's GitHub repository.
+For questions about this policy, [open an issue](https://github.com/Gabe-LS/discreet-auto-incognito/issues) on the project's GitHub repository.

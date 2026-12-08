@@ -5,7 +5,7 @@ Everything the [Chrome Web Store developer dashboard](https://chrome.google.com/
 ## Before you start
 
 - [ ] Register a Chrome Web Store developer account (one-time US$5 fee) and verify your contact email.
-- [ ] Publish this repository on GitHub, so the privacy policy has a public address.
+- [x] Publish this repository on GitHub (https://github.com/Gabe-LS/discreet-auto-incognito), so the privacy policy has a public address.
 - [ ] Build the upload: `scripts/package.sh` → `dist/discreet-auto-incognito-<version>.zip`.
 - [ ] Render the images: `scripts/store-images.sh` → `store/images/`.
 
@@ -61,8 +61,8 @@ The marquee promo tile (1400 × 560) and promo video are optional; leave them em
 
 **Additional fields**
 - Official URL: none.
-- Homepage URL: the GitHub repository's address.
-- Support URL: the repository's Issues page (`<repository>/issues`).
+- Homepage URL: `https://github.com/Gabe-LS/discreet-auto-incognito`
+- Support URL: `https://github.com/Gabe-LS/discreet-auto-incognito/issues`
 - Mature content: No.
 
 ## Privacy
@@ -112,7 +112,7 @@ Certify all three:
 
 **Privacy policy URL**
 ```
-https://github.com/<you>/<repository>/blob/main/PRIVACY.md
+https://github.com/Gabe-LS/discreet-auto-incognito/blob/main/PRIVACY.md
 ```
 
 ## Distribution
