@@ -1,17 +1,16 @@
 {
   "manifest_version": 3,
   "name": "Discreet Auto Incognito",
-  "version": "1.0",
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAp0ubLxnsWYAebF/WavZ6GWpzxrnjQVkawGSglzVdgP6d+PTebDopKwJlE+0/GLH7SXQill+Wd3M5E/0vsxWDnoizfluQveaWQjxokUwrI/2wHMjnEMYwIYnwlg4SZsX4aj6B7nkV4OkXHLNoKO/qIv4thXt8+U6dlVJpesH/5t06ZHJd//iUo9mCWVH5yGWDxsDpvWdBCsswV+JIlFSK9n/+8DCyX5MEYGv9H8ni+EJdiIfRRtW3gj8JgHiUv/4mptl6DSkRIFU3okq4c69kjOd+0X+a+1c5oge7kUOiMT5RE+8he01VOMuAG8e1VZrQ7/GyhYFVZoj4r5HNt9eWNQIDAQAB",
+  "version": "1.0.0",
   "description": "Automatically opens listed sites in Incognito and keeps them out of your history.",
+  "minimum_chrome_version": "116",
+  "incognito": "not_allowed",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "minimum_chrome_version": "116",
-  "incognito": "not_allowed",
   "permissions": [
     "storage",
     "webNavigation",
@@ -27,8 +26,10 @@
     "default_title": "Discreet Auto Incognito settings",
     "default_icon": {
       "16": "icons/icon16.png",
-      "32": "icons/icon32.png"
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
     }
   },
-  "options_page": "options/options.html"
+  "options_page": "options/options.html",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAp0ubLxnsWYAebF/WavZ6GWpzxrnjQVkawGSglzVdgP6d+PTebDopKwJlE+0/GLH7SXQill+Wd3M5E/0vsxWDnoizfluQveaWQjxokUwrI/2wHMjnEMYwIYnwlg4SZsX4aj6B7nkV4OkXHLNoKO/qIv4thXt8+U6dlVJpesH/5t06ZHJd//iUo9mCWVH5yGWDxsDpvWdBCsswV+JIlFSK9n/+8DCyX5MEYGv9H8ni+EJdiIfRRtW3gj8JgHiUv/4mptl6DSkRIFU3okq4c69kjOd+0X+a+1c5oge7kUOiMT5RE+8he01VOMuAG8e1VZrQ7/GyhYFVZoj4r5HNt9eWNQIDAQAB"
 }

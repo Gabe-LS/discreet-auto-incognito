@@ -1,12 +1,10 @@
-# Signing key: never commit (it is kept outside this folder anyway)
-*.pem
-
-# Packaged builds
-*.crx
-*.zip
-
-# macOS
+# Only the extension, its README, privacy policy and licence are public.
+# Everything else (scripts, store files, icon source, build output) stays local.
+/*
+!/.gitignore
+!/extension/
+!/README.md
+!/PRIVACY.md
+!/LICENSE
 .DS_Store
-
-# Build output
-dist/
+.claude/

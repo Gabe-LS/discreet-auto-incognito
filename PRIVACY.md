@@ -1,6 +1,6 @@
-# Privacy policy
+# Discreet Auto Incognito: privacy policy
 
-**Discreet Auto Incognito** · Effective 9 December 2026
+Last updated: 9 December 2026
 
 Discreet Auto Incognito is a browser extension that opens the websites you list in an Incognito window and keeps them out of your browsing history. This policy explains what data it handles and what it does with that data.
 
@@ -40,22 +40,18 @@ If you export your list, the file is saved where you choose. It isn't encrypted.
 
 ## Permissions
 
-| Permission | Used for |
-|---|---|
-| `webNavigation`, `tabs` | Recognising when you open a listed site, opening it in Incognito, and closing or going back in the original tab |
-| `history` | Removing listed sites and the extension's settings page from your history |
-| `storage` | Storing your encrypted list and its hashes on your device |
-| `alarms` | Locking the list again 5 minutes after you stop using the settings page |
+- **Web navigation and tabs:** recognises when you open a listed site, open it in Incognito, and close or go back in the original tab.
+- **History:** removes listed sites and the extension's settings page from your history.
+- **Storage:** keeps your encrypted list and its hashes on your device.
+- **Alarms:** locks the list again 5 minutes after you stop using the settings page.
 
 ## Deleting your data
 
 - **Erase list and password**, in the settings menu while the list is locked, deletes the list.
 - Uninstalling the extension deletes everything it stored.
 
-## Changes
+## Changes and contact
 
-If this policy changes, the new version will be published here with a new effective date.
+If this policy changes, the new version will appear here with a new date.
 
-## Contact
-
-For questions about this policy, [open an issue](https://github.com/Gabe-LS/discreet-auto-incognito/issues) on the project's GitHub repository.
+For questions about this policy, open an issue at [github.com/Gabe-LS/discreet-auto-incognito](https://github.com/Gabe-LS/discreet-auto-incognito/issues).
